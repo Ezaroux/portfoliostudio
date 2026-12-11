@@ -204,8 +204,8 @@ figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); line-height:
 .glossaire dd p { margin: 0 0 .6em; }
 /* les adresses des sources se coupent sur téléphone au lieu d’élargir la page */
 #sitographie a { overflow-wrap: anywhere; }
-.terme + sup { font-size: .6em; line-height: 0; margin-left: .2em; }
-.terme + sup a { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+/* renvoi vers le glossaire : le terme lui-même mène à sa définition, souligné en pointillé */
+a.terme { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* ---------- pied de page ---------- */
 .foot { border-top: 1px solid var(--rule); padding-block: 20px 28px; }
@@ -222,5 +222,3 @@ figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); line-height:
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
-/* surtitre : la nature du projet, discrète, avant les dates et les rôles */
-.eyebrow-label { color: var(--paper); padding-right: 10px; border-right: 1px solid var(--rule); }

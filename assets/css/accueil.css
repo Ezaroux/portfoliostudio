@@ -109,8 +109,6 @@ body.accueil { --marge: clamp(20px, 4.444vw, 64px); }
 .vg-prest { display: block; font-family: var(--text); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .vg-line { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; }
 .vg-over p { margin: 0; }
-/* nature du projet, au-dessus du nom : commande, marque inventée ou travail personnel */
-.vg-over .vg-statut { margin-bottom: 8px; font-family: var(--text); font-size: 13px; line-height: 18px; font-weight: 500; }
 
 /* ---------- ordinateur : grille des bandes ---------- */
 @media (min-width: 900px) {
