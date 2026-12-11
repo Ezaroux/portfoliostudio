@@ -99,8 +99,7 @@ body.honnete {
 .h-insight { padding-block: clamp(56px, 7vw, 104px) clamp(48px, 5vw, 80px); }
 .h-ins-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); align-items: start; }
 .h-ins-in > .h-step { grid-column: 1 / -1; margin-bottom: clamp(24px, 2.8vw, 40px); }
-.h-recit { grid-column: 1 / span 4; margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; color: var(--paper); max-width: 22em; text-wrap: pretty; }
-.h-ins-main { grid-column: 6 / -1; min-width: 0; }
+.h-ins-main { grid-column: 1 / -1; min-width: 0; }
 .h-ins-sub { margin: 16px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--mute); max-width: 30em; }
 .h-couches { margin: clamp(28px, 3vw, 44px) 0 0; }
 .h-couches div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 20px; padding: 13px 0; border-top: 1px solid var(--rule); }
@@ -247,7 +246,6 @@ html:not(.js) .h-heures, html:not(.js) .h-btn { display: none; }
 /* ---------- projet suivant : Archivo en largeur normale, pour ne pas imiter l’Oswald ---------- */
 .honnete .next-name { font-stretch: 100%; letter-spacing: -.02em; }
 .honnete .next { padding-top: clamp(48px, 6vw, 88px); }
-.honnete .next a { --row-accent: #33BB00; }
 
 /* ---------- portable ---------- */
 @media (max-width: 1100px) {
@@ -277,7 +275,6 @@ html:not(.js) .h-heures, html:not(.js) .h-btn { display: none; }
   .h-ins-in, .h-rue-in, .h-tel-in, .h-caisse-in, .h-site-grid { display: flex; flex-direction: column; align-items: stretch; }
   .h-insight { padding-block: 44px 34px; }
   .h-ins-in > .h-step { margin-bottom: 18px; }
-  .h-recit { font-size: 16.5px; line-height: 1.38; margin-bottom: 20px; }
   .h-title--xl { font-size: 26px; }
   .h-ins-sub { font-size: 16px; margin-top: 10px; }
   .h-couches { margin-top: 20px; }

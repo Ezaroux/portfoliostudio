@@ -2204,7 +2204,3 @@ html:not(.js) .k-tabs {
   }
 }
 
-/* projet suivant : la couleur d'Atelier */
-.kin .next a {
-  --row-accent: #4f6bff;
-}

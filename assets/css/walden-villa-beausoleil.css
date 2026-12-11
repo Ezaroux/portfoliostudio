@@ -686,8 +686,7 @@ html.js .w-screen[hidden] { display: none; }
 
 /* ---------- sortie ---------- */
 .walden .next { padding-top: 0; }
-.walden .next-prev { --row-accent: var(--paper); }   /* le jaune d'Honnête serait illisible sur le papier */
-.walden .next-suiv { --row-accent: #FF0D8B; }        /* couleur du projet suivant, Criarde */
+.walden .next a.next-prev { --row-accent: var(--paper); }   /* le jaune d’Honnête serait illisible sur le papier */
 
 /* ---------- tablette ---------- */
 @media (max-width: 1100px) {

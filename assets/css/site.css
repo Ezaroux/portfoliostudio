@@ -145,8 +145,17 @@ figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); line-height:
 .next { padding-block: clamp(40px, 7vw, 104px); }
 .next a { display: block; text-decoration: none; border-top: 1px solid var(--rule); padding-top: 20px; }
 .next-name { display: block; margin-top: 10px; font-family: var(--display); font-weight: 800; font-stretch: 70%; text-transform: uppercase; font-size: clamp(36px, 6vw, 96px); line-height: .9; transition: color .3s ease; overflow-wrap: anywhere; }
-.next-verb { display: block; margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.4vw, 32px); color: var(--mute); }
 .next a:hover .next-name, .next a:focus-visible .next-name { color: var(--row-accent); }
+/* au survol, chaque lien prend la couleur du projet qu’il ouvre (celle de sa vignette à l’accueil) */
+.next a[href$="arte.html"] { --row-accent: #E72500; }
+.next a[href$="honnete.html"] { --row-accent: #FFE600; }
+.next a[href$="walden-villa-beausoleil.html"] { --row-accent: #33BB00; }
+.next a[href$="criarde.html"] { --row-accent: #FF0D8B; }
+.next a[href$="clotis.html"] { --row-accent: #F4EFE4; }
+.next a[href$="clutch.html"] { --row-accent: #7912FD; }
+.next a[href$="desordre.html"] { --row-accent: #FBD000; }
+.next a[href$="kin-euphorics.html"] { --row-accent: #F47964; }
+.next a[href$="atelier.html"] { --row-accent: #5A75FF; }
 /* précédent à gauche, position au centre, suivant à droite ; empilés sur téléphone */
 .next--double {
   display: grid;

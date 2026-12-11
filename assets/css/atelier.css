@@ -125,4 +125,3 @@ html:has(.lb[open]) { overflow: hidden; }
 .room-cap { padding: 10px var(--side-l, 20px) 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--on); }
 
 /* projet suivant : la couleur d'ARTE au survol */
-.atelier .next a { --row-accent: #E72500; }

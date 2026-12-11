@@ -101,27 +101,7 @@ body.desordre {
 
 /* l'insight et la signature */
 .d-insight { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); }
-.d-c--recit { grid-column: 1; grid-row: 1; }
-.d-recit {
-  margin: 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(19px, 1.5vw, 22px);
-  line-height: 1.42;
-  text-wrap: pretty;
-}
-/* la réplique de l'invitée, détachée de la scène */
-.d-replique {
-  margin: 18px 0 0;
-  padding-top: 14px;
-  border-top: 3px solid var(--d-noir);
-  font-size: clamp(21px, 1.7vw, 26px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -.01em;
-  text-wrap: balance;
-}
-.d-c--ins { grid-column: 2; grid-row: 1; }
+.d-c--ins { grid-column: 1 / span 2; grid-row: 1; }
 .d-couches { margin: 26px 0 0; }
 .d-couches div {
   display: grid;
@@ -401,7 +381,6 @@ body.desordre {
 .desordre .next { padding-top: clamp(28px, 3vw, 44px); }
 
 /* couleur du projet suivant (Kin Euphorics) au survol */
-.desordre .next a { --row-accent: #F47964; }
 
 /* tablette */
 @media (max-width: 1100px) {
@@ -413,9 +392,8 @@ body.desordre {
   .d-prec { grid-template-columns: minmax(0, 1fr); }
   .d-c--prec-t { grid-template-columns: minmax(0, 1fr); }
   .d-insight { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  .d-c--recit { grid-column: 1; grid-row: 1; }
-  .d-c--ins { grid-column: 1; grid-row: 2; }
-  .d-c--portrait { grid-column: 2; grid-row: 1 / span 2; }
+  .d-c--ins { grid-column: 1; grid-row: 1; }
+  .d-c--portrait { grid-column: 2; grid-row: 1; }
   .d-c--rouge { grid-column: 1 / -1; grid-row: 3; }
   .d-logo-sec { grid-template-columns: 1fr; }
   .d-c--noir { grid-template-columns: 1fr; }

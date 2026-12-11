@@ -262,7 +262,6 @@ video[controls] ~ .btn-pause, video[controls] ~ .c-son { display: none; }
 .c-fil-row img, .c-fil-row video { display: block; height: 100%; width: auto; background: var(--k-media); }
 .c-fil-row img { aspect-ratio: 4 / 5; }
 .c-fil-row video { aspect-ratio: 9 / 16; }
-.c-story { margin-left: clamp(10px, 2vw, 32px); }
 .c-fil-pied {
   display: flex;
   flex-wrap: wrap;
@@ -488,7 +487,6 @@ video[controls] ~ .btn-pause, video[controls] ~ .c-son { display: none; }
 .c-fin-contact a:hover { text-decoration-thickness: 2px; }
 .clutch .next { padding-top: clamp(28px, 3vw, 44px); }
 /* couleur du projet suivant (Désordre) au survol */
-.clutch .next a { --row-accent: #F5C400; }
 .c-sign span {
  font-family: var(--lf); font-weight: 700; font-size: clamp(17px, 1.3vw, 20px); }
 
@@ -607,3 +605,10 @@ video[controls] ~ .btn-pause, video[controls] ~ .c-son { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .c-fil-row { scroll-behavior: auto; }
 }
+
+/* story animée, juste sous l'en-tête */
+.c-motion { margin-top: clamp(36px, 4.4vw, 64px); }
+.c-motion figure { margin: 0; }
+.c-motion-v { position: relative; width: fit-content; margin-inline: auto; }
+.c-motion video { display: block; height: clamp(440px, 46vw, 680px); width: auto; aspect-ratio: 9 / 16; background: var(--k-media); }
+.c-motion figcaption { margin-top: 12px; text-align: center; }

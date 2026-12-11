@@ -330,7 +330,7 @@ html:not(.js) .c-let-l { opacity: 1; }
 }
 .c-sign.is-wait span { visibility: hidden; }
 .c-end-m { margin-top: clamp(56px, 8vw, 128px); text-align: center; }
-.criarde .next a { --row-accent: #F4EFE4; border-top-color: var(--rule); }
+.criarde .next a { border-top-color: var(--rule); }
 .criarde .foot { border-top-color: var(--rule); }
 .criarde .foot-base, .criarde .lbl { color: var(--mute); }
 

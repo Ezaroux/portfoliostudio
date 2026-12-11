@@ -428,7 +428,6 @@ html:not(.js) .c-play, html:not(.js) .c-watch { display: none; }
 .c-inline:hover, .c-inline:focus-visible { color: var(--hand); }
 
 /* projet suivant : la couleur d'Honnête au survol */
-.arte .next a { --row-accent: #FFE600; }
 
 /* carrousels à la souris : boutons précédent / suivant créés par arte.js, seulement avec un pointeur fin */
 .c-defil { display: none; }
