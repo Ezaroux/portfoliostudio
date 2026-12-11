@@ -311,7 +311,7 @@ html:not(.js) .c-let-l { opacity: 1; }
 .c-disp-m { display: grid; grid-template-columns: minmax(0, 806fr) minmax(0, 707fr); gap: clamp(20px, 3vw, 48px); margin-top: 18px; align-items: start; }
 .c-disp-t { margin-top: clamp(32px, 4vw, 56px); max-width: 24em; }
 /* temps 2 : le FOOH et l'égérie, même hauteur (9:16 contre 1600 × 2143) */
-.c-t2 { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3.4fr) minmax(0, 4.51fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+.c-t2 { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 4.51fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
 .c-fooh, .c-egerie { position: relative; }
 .c-fooh video { aspect-ratio: 9 / 16; object-fit: cover; background: #0E0E14; }
 .c-fooh-ui { position: absolute; right: 10px; top: 10px; display: none; gap: 8px; color: var(--c-white); }
