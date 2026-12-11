@@ -1,0 +1,345 @@
+/* Honnête : styles de la page projet.
+   Couleurs : noir #0D0D0E, blanc cassé #FAFAF8, jaune #FFE600 (astérisques).
+   Polices : Oswald pour la marque, Archivo et Newsreader pour le studio. */
+@font-face {
+  font-family: "Oswald"; font-style: normal; font-display: swap; font-weight: 400;
+  src: url("../fonts/oswald-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Oswald"; font-style: normal; font-display: swap; font-weight: 700;
+  src: url("../fonts/oswald-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body.honnete {
+  --accent: #FAFAF8;
+  --h-noir: #0D0D0E;
+  --h-blanc: #FAFAF8;
+  --h-jaune: #FFE600;
+  --h-gris: #D9D9D7;
+  --ink: var(--h-noir);
+  --paper: var(--h-blanc);
+  --rule: #2C2C2E;
+  --mute: #9A9994;
+  --ast: var(--h-jaune);            /* l’astérisque : jaune sur le noir, noir sur le clair */
+  --oswald: "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+}
+.honnete ::selection { background: var(--paper); color: var(--ink); }
+.honnete :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.h { overflow-x: clip; }
+
+/* les deux surfaces claires de la marque */
+.h-light { --ink: var(--h-blanc); --paper: var(--h-noir); --rule: #D2D2CE; --mute: #5F5E59; --ast: var(--h-noir); background: var(--ink); color: var(--paper); }
+.h-grey  { --ink: var(--h-gris);  --paper: var(--h-noir); --rule: #B5B5B1; --mute: #4A4A46; --ast: var(--h-noir); background: var(--ink); color: var(--paper); }
+
+/* ---------- la voix du studio ---------- */
+.h-sec { position: relative; }
+.h-step, .h-manif-titre {
+  margin: 0; padding-top: 14px; border-top: 1px solid var(--paper);
+  font-family: var(--text); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--paper);
+}
+.h-title {
+  margin: 0; font-family: var(--text); font-weight: 600; font-stretch: 100%;
+  font-size: clamp(23px, 2.2vw, 32px); line-height: 1.18; letter-spacing: -.01em; text-wrap: balance;
+}
+.h-title > .h-step { display: block; margin-bottom: 18px; line-height: 1.55; }
+.h-title-txt { display: block; max-width: 24em; }
+.h-title--xl { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.08; letter-spacing: -.018em; max-width: 16em; }
+.h-txt { margin: 16px 0 0; font-size: 17px; line-height: 1.55; max-width: 34em; text-wrap: pretty; }
+.h-cartel { margin: 10px 0 0; font-family: var(--text); font-size: 11.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.h-cartel b { font-weight: 600; color: var(--paper); margin-right: .5em; }
+.h-asterisque { color: var(--ast); }
+/* appel de note des chiffres : l’astérisque reste à la marque */
+.h-appel { margin-left: .1em; font-size: .7em; line-height: 0; }
+.h-appel a { color: inherit; text-underline-offset: 2px; }
+.sans-cesure { white-space: nowrap; }
+
+/* ---------- la voix de la marque ---------- */
+.h-logo, .h-haut, .h-face, .h-annot-q, .h-heures button, .h-manif-txt, .h-sign, .h-mention { font-family: var(--oswald); }
+
+/* ---------- premier écran ---------- */
+.h-hero { padding-top: clamp(28px, 4vw, 56px); }
+.h-premier-ecran { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); align-items: end; }
+.h-titre-col { grid-column: 1 / span 7; min-width: 0; }
+.h-fiche-col { grid-column: 9 / -1; min-width: 0; padding-bottom: 6px; }
+.honnete .eyebrow { margin-bottom: clamp(14px, 1.6vw, 22px); }
+
+.h-logo {
+  margin: 0; font-weight: 700; font-size: clamp(84px, 11.6vw, 176px); line-height: .9; letter-spacing: .004em;
+  white-space: nowrap;
+}
+.h-mark { display: inline-grid; margin-left: .015em; }
+.h-mark > span { grid-area: 1 / 1; }
+.h-dot { opacity: 0; }
+.h-ast { color: var(--h-jaune); transform-origin: 50% 62%; }
+/* le point final pivote et s’ouvre en astérisque, une fois, au chargement */
+.js .h-logo:not(.is-on) .h-dot { opacity: 1; }
+.js .h-logo:not(.is-on) .h-ast { opacity: 0; transform: translateY(.42em) scale(.15) rotate(-180deg); }
+.js .h-logo.is-on .h-dot { opacity: 0; transform: translateY(-.34em) scale(.5); transition: opacity .28s ease .12s, transform .4s cubic-bezier(.55, 0, .25, 1); }
+.js .h-logo.is-on .h-ast { transition: opacity .2s ease .18s, transform .62s cubic-bezier(.3, 1.45, .45, 1) .12s; }
+
+.h-pair { margin-top: clamp(22px, 2.6vw, 38px); display: grid; gap: 6px; }
+.h-pair-l { margin: 12px 0 0; font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.h-pair-l:first-child { margin-top: 0; }
+.h-bas { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.25; }
+.h-haut { margin: 0; font-weight: 700; font-size: clamp(30px, 3.5vw, 52px); line-height: 1.03; letter-spacing: .002em; }
+.honnete .h-fiche-col .proj-sum { margin: 0; font-size: clamp(17px, 1.3vw, 19px); }
+.honnete .fiche { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; padding-top: 0; border-top: 0; }
+.honnete .fiche div { padding-top: 10px; border-top: 1px solid var(--rule); }
+.honnete .fiche dt { margin-bottom: 4px; }
+
+.h-quai { margin: clamp(32px, 4vw, 56px) 0 0; }
+.h-quai img { width: 100%; height: min(60vw, 86vh); min-height: 300px; object-fit: cover; object-position: 50% 30%; }
+.h-quai figcaption { margin-top: 10px; }
+
+/* ---------- 1 · l’insight ---------- */
+.h-insight { padding-block: clamp(56px, 7vw, 104px) clamp(48px, 5vw, 80px); }
+.h-ins-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); align-items: start; }
+.h-ins-in > .h-step { grid-column: 1 / -1; margin-bottom: clamp(24px, 2.8vw, 40px); }
+.h-recit { grid-column: 1 / span 4; margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; color: var(--paper); max-width: 22em; text-wrap: pretty; }
+.h-ins-main { grid-column: 6 / -1; min-width: 0; }
+.h-ins-sub { margin: 16px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--mute); max-width: 30em; }
+.h-couches { margin: clamp(28px, 3vw, 44px) 0 0; }
+.h-couches div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 20px; padding: 13px 0; border-top: 1px solid var(--rule); }
+.h-couches div:last-child { border-bottom: 1px solid var(--rule); }
+.h-couches dt { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding-top: 4px; }
+.h-couches dd { margin: 0; font-size: 17px; line-height: 1.5; max-width: 36em; }
+.h-chiffres { display: flex; flex-wrap: wrap; gap: 14px clamp(32px, 4vw, 64px); margin: clamp(30px, 3.4vw, 48px) 0 0; }
+.h-chiffres dt { font-size: clamp(36px, 3.6vw, 54px); font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.h-chiffres dd { margin: 8px 0 0; font-size: 14px; color: var(--mute); }
+
+/* ---------- 2 · dans la rue ---------- */
+.h-rue { padding-block: clamp(24px, 3vw, 40px) clamp(80px, 9vw, 136px); }
+.h-rue-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: clamp(16px, 2.4vw, 40px); align-items: start; }
+.h-rue-txt { grid-column: 1 / span 4; grid-row: 1; }
+.h-rue-scene { grid-column: 5 / -1; grid-row: 1 / span 2; margin: 0; }
+.h-rue-scene img { width: 100%; }
+.h-flats--rue { grid-column: 1 / span 4; grid-row: 2; align-self: end; }
+
+/* rangées de déclinaisons à plat (défilent sur téléphone) */
+.h-flats { min-width: 0; }
+.h-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(12px, 1.4vw, 20px); }
+.h-row figure { margin: 0; min-width: 0; }
+.h-row img { width: 100%; }
+.h-hint { display: none; }
+
+/* ---------- 3 · dans le téléphone ---------- */
+/* dégradé du noir au clair sur la hauteur --ramp ; le téléphone remonte d’autant (marge négative) */
+.h-tel {
+  --ramp: clamp(180px, 26vh, 300px);
+  --gap: clamp(40px, 5vw, 72px);
+  padding-block: calc(var(--ramp) + var(--gap)) clamp(72px, 8vw, 120px);
+  background: linear-gradient(var(--h-noir) 0, #101011 calc(var(--ramp) * .12), #202021 calc(var(--ramp) * .25), #424243 calc(var(--ramp) * .37), #787878 calc(var(--ramp) * .5), #AEAEAD calc(var(--ramp) * .62), #DEDEDC calc(var(--ramp) * .75), #F6F6F4 calc(var(--ramp) * .88), var(--h-blanc) var(--ramp));
+}
+.h-tel-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); align-items: start; }
+.h-phone { grid-column: 1 / span 5; position: relative; z-index: 1; margin: calc(-1 * (var(--ramp) + var(--gap) + clamp(48px, 6vw, 96px))) 0 0; justify-self: center; width: min(100%, 420px); }
+.h-phone img { width: 100%; }
+.h-phone figcaption { text-align: center; margin-top: 4px; }
+.h-tel-txt { grid-column: 7 / -1; min-width: 0; }
+.h-flats--tel { margin-top: clamp(28px, 3vw, 44px); max-width: 400px; }
+
+/* ---------- 4 · au rayon ---------- */
+.h-rayon { padding-block: clamp(72px, 8vw, 120px) clamp(40px, 4vw, 64px); }
+.h-rayon-head { max-width: 60rem; }
+.h-rayon-grid {
+  display: grid; grid-template-columns: minmax(0, 5.6fr) minmax(0, 3.6fr) minmax(0, 3.2fr);
+  grid-template-areas: "etui affiche autres";
+  column-gap: clamp(16px, 2vw, 32px); align-items: center; margin-top: clamp(20px, 2.4vw, 36px);
+}
+.h-etui-main { grid-area: etui; margin: 0; }
+.h-affiche { grid-area: affiche; margin: 0; }
+.h-affiche img { box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.h-etui-main img, .h-affiche img, .h-etuis img { width: 100%; }
+.h-etui-main figcaption { margin-top: 0; padding-left: 15%; }
+.h-etuis { grid-area: autres; display: grid; gap: 0; align-self: center; padding-left: clamp(8px, 1.4vw, 24px); border-left: 1px solid var(--rule); }
+.h-etuis figure { margin: 0; }
+
+/* ---------- 5 · à la caisse ---------- */
+.h-caisse { padding-block: clamp(40px, 4vw, 64px) clamp(80px, 9vw, 136px); }
+.h-caisse-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); align-items: center; }
+.h-caisse-txt { grid-column: 1 / span 4; }
+.h-barre-zone { grid-column: 6 / -1; container-type: inline-size; min-width: 0; }
+.h-barre-scene { perspective: 1600px; padding-block: calc(100cqi / 9 * .55); border-bottom: 1px solid var(--rule); }
+.h-barre {
+  --fh: calc(100cqi / 9);             /* une face fait 45 × 5 cm : 9 pour 1 */
+  --r: calc(var(--fh) * .2887);       /* rayon inscrit d’un triangle équilatéral */
+  --tilt: 0deg;
+  position: relative; width: 100%; height: var(--fh); transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateX(var(--tilt));
+  transition: transform .75s cubic-bezier(.45, 0, .2, 1);
+}
+.h-barre[data-face="1"] { transform: translateZ(calc(var(--r) * -1)) rotateX(calc(var(--tilt) + 120deg)); }
+.h-face {
+  position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 4%;
+  padding: 0 4.2%; background: var(--h-noir); color: var(--h-blanc); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  --ast: var(--h-jaune);
+}
+.h-face--a { transform: rotateX(0deg) translateZ(var(--r)); }
+.h-face--b { transform: rotateX(-120deg) translateZ(var(--r)); }
+.h-face--c { transform: rotateX(120deg) translateZ(var(--r)); background: #1A1A1B; }
+.h-face-t { font-weight: 700; font-size: calc(var(--fh) * .44); line-height: 1; white-space: nowrap; }
+.h-face-logo { font-weight: 700; font-size: calc(var(--fh) * .25); line-height: 1; white-space: nowrap; }
+.h-barre-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 16px; }
+.h-barre-pied .h-cartel { margin: 0; }
+.h-btn {
+  font: inherit; font-family: var(--text); font-size: 15px; font-weight: 600; color: var(--paper);
+  background: none; border: 0; border-bottom: 2px solid var(--paper); padding: 0 0 3px; cursor: pointer;
+}
+.h-btn:hover { border-bottom-color: transparent; }
+/* la coupe du séparateur : la face visible est en trait fort */
+.h-coupe { display: block; overflow: visible; }
+.h-coupe-tapis { stroke: var(--rule); stroke-width: 1; }
+.h-coupe-tri { fill: none; stroke: var(--mute); stroke-width: 1; }
+.h-coupe-f { stroke: var(--paper); stroke-width: 1; stroke-linecap: round; transition: stroke-width .3s ease; }
+.h-coupe[data-face="0"] .h-coupe-fa, .h-coupe[data-face="1"] .h-coupe-fb { stroke-width: 4.5; }
+.h-coupe text { font-family: var(--text); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; fill: var(--mute); }
+
+/* ---------- 6 · sur le site de la marque ---------- */
+.h-site { padding-block: clamp(72px, 8vw, 120px) clamp(56px, 6vw, 88px); }
+.h-site-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
+.h-site-head > div:first-child { flex: 1 1 22rem; }
+.h-heures { display: flex; gap: 0; border-top: 1px solid var(--rule); }
+.h-heures button {
+  position: relative; display: grid; gap: 2px; justify-items: start; padding: 12px 22px 6px 0; margin-right: 22px;
+  font-size: clamp(24px, 2.2vw, 32px); font-weight: 700; line-height: 1; color: var(--mute);
+  background: none; border: 0; cursor: pointer;
+}
+.h-heures button span { margin-top: 4px; font-family: var(--text); font-size: 11.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.h-heures button::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--paper); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s ease; }
+.h-heures button[aria-selected="true"] { color: var(--paper); }
+.h-heures button[aria-selected="true"]::before { transform: scaleX(1); }
+.h-heures button:hover { color: var(--paper); }
+.h-site-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); margin-top: clamp(24px, 2.6vw, 40px); align-items: start; }
+.h-pages { grid-column: 1 / span 8; display: grid; gap: 24px; }
+/* sans script, les trois pages s’empilent et les commandes mortes disparaissent ; le script en fait des onglets */
+.h-page { margin: 0; }
+html:not(.js) .h-heures, html:not(.js) .h-btn { display: none; }
+.js .h-page { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.js .h-page.is-on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.h-page img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px rgba(13,13,14,.08); }
+/* le texte de la page produit, en HTML sous la capture */
+.h-texte { margin-top: 14px; }
+.h-texte summary { display: inline-flex; align-items: center; min-height: 24px; cursor: pointer; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.h-texte p { margin: 10px 0 0; font-size: 17px; line-height: 1.55; max-width: 40em; }
+.h-annot { grid-column: 9 / -1; min-width: 0; }
+.h-annot-h { margin: 0; font-size: 17px; line-height: 1.5; max-width: 22em; }
+.h-annot ol { list-style: none; margin: 18px 0 0; padding: 0; }
+.h-annot li { padding: 14px 0 12px; border-top: 1px solid var(--rule); }
+.h-annot li:last-child { border-bottom: 1px solid var(--rule); }
+.h-annot-q { display: block; font-weight: 400; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.18; }
+.h-annot .h-cartel { display: block; margin-top: 8px; }
+
+/* ---------- 7 · le manifeste ---------- */
+.h-manif { padding-block: clamp(72px, 8vw, 128px) clamp(48px, 5vw, 80px); }
+.h-manif-titre { max-width: none; }
+.h-manif-cit { margin: clamp(32px, 4vw, 56px) 0 0; }
+.h-manif-txt { margin: 0; max-width: 24em; font-size: clamp(27px, 3.3vw, 50px); font-weight: 400; line-height: 1.14; letter-spacing: .004em; }
+.h-manif-txt p { margin: 0; }
+.h-manif-txt p + p { margin-top: .9em; }
+.h-sign { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .45em; margin: clamp(48px, 6vw, 88px) 0 0; font-size: clamp(22px, 2.2vw, 32px); font-weight: 400; }
+.h-sign-logo { font-weight: 700; font-size: 1.55em; }
+.h-sign-logo .h-asterisque, .h-mention .h-asterisque { font-weight: 700; }
+.h-mention { margin: 14px 0 0; font-size: 15px; letter-spacing: .02em; color: #DADAD4; }
+
+/* ---------- projet suivant : Archivo en largeur normale, pour ne pas imiter l’Oswald ---------- */
+.honnete .next-name { font-stretch: 100%; letter-spacing: -.02em; }
+.honnete .next { padding-top: clamp(48px, 6vw, 88px); }
+.honnete .next a { --row-accent: #33BB00; }
+
+/* ---------- portable ---------- */
+@media (max-width: 1100px) {
+  .h-titre-col { grid-column: 1 / span 8; }
+  .h-fiche-col { grid-column: 9 / -1; }
+  .h-rayon-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 3.8fr) minmax(0, 3fr); }
+}
+
+/* ---------- téléphone ---------- */
+@media (max-width: 900px) {
+  /* premier écran : texte d’abord, le quai arrive en bas du premier écran */
+  .h-hero { padding-top: 22px; }
+  .h-premier-ecran { grid-template-columns: 1fr; row-gap: 18px; }
+  .h-titre-col, .h-fiche-col { grid-column: 1 / -1; }
+  .h-logo { font-size: 76px; }
+  .h-pair { margin-top: 16px; gap: 4px; }
+  .h-pair-l { margin-top: 8px; }
+  .h-haut { font-size: 27px; }
+  .h-quai { margin-top: 22px; }
+  .h-quai img { height: auto; min-height: 0; aspect-ratio: 4 / 3; object-position: 50% 24%; }
+  .honnete .h-fiche-col .proj-sum { font-size: 16px; line-height: 1.5; }
+  .honnete .fiche { margin-top: 14px; gap: 0; }
+  .honnete .fiche div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
+  .honnete .fiche dt { margin: 2px 0 0; font-size: 11px; }
+  .honnete .fiche dd { font-size: 14px; line-height: 1.4; }
+
+  .h-ins-in, .h-rue-in, .h-tel-in, .h-caisse-in, .h-site-grid { display: flex; flex-direction: column; align-items: stretch; }
+  .h-insight { padding-block: 44px 34px; }
+  .h-ins-in > .h-step { margin-bottom: 18px; }
+  .h-recit { font-size: 16.5px; line-height: 1.38; margin-bottom: 20px; }
+  .h-title--xl { font-size: 26px; }
+  .h-ins-sub { font-size: 16px; margin-top: 10px; }
+  .h-couches { margin-top: 20px; }
+  .h-couches div { display: block; padding: 10px 0; }
+  .h-couches dt { display: inline; padding: 0; margin-right: .6em; font-size: 11px; }
+  .h-couches dd { display: inline; font-size: 15.5px; line-height: 1.45; }
+  .h-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+  .h-chiffres dt { font-size: 32px; }
+  .h-chiffres dd { font-size: 13px; }
+
+  /* la rue : l’abribus avant le texte, pour qu’aucun écran ne soit sans image */
+  .h-rue { padding-block: 0 64px; }
+  .h-rue-txt { display: contents; }
+  .h-rue-scene { order: 2; margin-top: 16px; }
+  .h-rue-txt > .h-title { order: 1; }
+  .h-rue-txt > .h-txt { order: 4; }
+  .h-flats--rue { order: 5; margin-top: 26px; align-self: stretch; }
+
+  /* le téléphone avant les déclinaisons */
+  .h-tel { --ramp: clamp(120px, 18vh, 170px); padding-block: calc(var(--ramp) + 28px) 64px; }
+  .h-tel-txt { display: contents; }
+  .h-tel-txt > .h-title { order: 2; }
+  .h-tel-txt > .h-txt { order: 3; }
+  .h-phone { order: 4; margin-top: 24px; width: min(70vw, 320px); align-self: center; }
+  .h-flats--tel { order: 5; max-width: none; margin-top: 28px; }
+
+  .h-row { grid-auto-columns: min(56vw, 260px); overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+  .h-row figure { scroll-snap-align: start; }
+  .h-hint { display: block; }
+  .h-hint[hidden] { display: none; }
+
+  .h-rayon { padding-block: 64px 32px; }
+  .h-rayon-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "etui etui" "affiche affiche" "autres autres"; row-gap: 18px; }
+  .h-affiche { width: 78%; }
+  .h-etuis { grid-template-columns: 1fr 1fr; padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .h-etui-main figcaption { padding-left: 12%; }
+
+  .h-caisse { padding-block: 32px 64px; }
+  .h-barre-zone { margin-top: 28px; }
+  .h-coupe { width: 120px; height: auto; }
+
+  /* le site : le texte du gratin passe avant la capture, où il serait illisible */
+  .h-site { padding-block: 64px 48px; }
+  .h-site > .wrap { display: flex; flex-direction: column; }
+  .h-site-head, .h-site-head > div:first-child, .h-site-grid { display: contents; }
+  .h-site .h-title { order: 2; }
+  .h-annot { order: 3; margin-top: 22px; }
+  .h-heures { order: 4; margin-top: 30px; }
+  .h-pages { order: 5; margin-top: 18px; }
+  .h-heures button { padding-right: 14px; margin-right: 14px; }
+  .h-page img { border-radius: 6px; }
+
+  .h-manif { padding-block: 48px 40px; }
+  .h-manif-cit { margin-top: 20px; }
+  .h-manif-txt { font-size: 22px; line-height: 1.16; }
+  .h-manif-txt p + p { margin-top: .7em; }
+  .h-sign { margin-top: 28px; }
+}
+
+/* ---------- mouvement réduit : tout est déjà dans son état final ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .h-logo:not(.is-on) .h-dot { opacity: 0; }
+  .js .h-logo:not(.is-on) .h-ast { opacity: 1; transform: none; }
+  .h-barre, .js .h-page, .js .h-page.is-on, .h-heures button::before { transition: none; }
+}

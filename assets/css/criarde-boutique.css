@@ -1,0 +1,530 @@
+/* Criarde · page produit du site de la marque, intégrée à la page Criarde. Tout est cloisonné sous .crs */
+.crs {
+  /* palette et polices déclarées une fois dans body.criarde (criarde.css) ; teinte et accent changent avec la teinte choisie */
+  --crs-black: var(--c-black);
+  --crs-white: var(--c-white);
+  --crs-paper: #fefefe;
+  --crs-shade: var(--c-blue);
+  --crs-fg: var(--c-black);
+  --crs-accent: var(--c-pink);
+  --crs-display: var(--c-font);
+  --crs-text: var(--c-font);
+  --crs-mono: var(--c-mono);
+  display: block;
+  margin: 0;
+  font-family: var(--crs-text);
+}
+.crs *,
+.crs *::before,
+.crs *::after {
+  box-sizing: border-box;
+}
+.crs :where(p, ol, ul, figure, button) {
+  margin: 0;
+  padding: 0;
+}
+.crs :where(ol, ul) {
+  list-style: none;
+}
+
+/* mise à l'échelle : la fenêtre est dessinée à 1280 px et réduite pour tenir dans la colonne */
+.crs-fit {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.crs-win {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  transform-origin: 0 0;
+  background: var(--crs-white);
+  color: var(--crs-black);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 430;
+  font-variation-settings:
+    "opsz" 14,
+    "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--crs-paper);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* barre de navigateur */
+.crs-chrome {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 46px;
+  padding: 0 18px;
+  background: #1b1b1d;
+  color: #b9b9be;
+}
+.crs-dots {
+  display: flex;
+  gap: 8px;
+}
+.crs-dots i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3a3a3e;
+}
+.crs-url {
+  flex: 1;
+  max-width: 560px;
+  margin-inline: auto;
+  height: 28px;
+  border-radius: 8px;
+  background: #2a2a2d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.crs-url b {
+  font-weight: 600;
+  color: #ededf0;
+}
+.crs-chrome-end {
+  width: 52px;
+}
+
+/* bandeau : une seule encre, le bleu de la marque, qui coule comme sur le tube */
+.crs-head {
+  position: relative;
+  height: 190px;
+  color: #ffffff;
+  z-index: 2;
+}
+.crs-ink {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 342px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.crs-ink--pour {
+  clip-path: inset(0 0 100% 0);
+}
+.crs-ink--pour.is-pouring {
+  animation: crs-pour 0.95s cubic-bezier(0.62, 0, 0.18, 1) forwards;
+}
+@keyframes crs-pour {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* en-tête : CRIARDE seul à gauche ; à droite, les outils en haut et la navigation dessous */
+.crs-head-in {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 28px 50px 24px;
+  transition: opacity 0.35s ease 0.15s;
+}
+.crs.is-waiting .crs-head-in {
+  opacity: 0;
+}
+.crs-logo {
+  display: block;
+  width: 436px;
+  height: auto;
+  margin-left: -4px;
+  align-self: center;
+}
+.crs-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.crs-util {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 42px;
+}
+.crs-util svg {
+  display: block;
+  flex: none;
+}
+.crs-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 300px;
+  white-space: nowrap;
+  height: 42px;
+  padding: 0 14px;
+  border: 2px solid currentColor;
+  font-size: 14px;
+}
+.crs-search span {
+  opacity: 0.8;
+}
+.crs-nav {
+  display: flex;
+  gap: 34px;
+  height: 30px;
+  align-items: flex-end;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.crs-nav li[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.crs-heart-h {
+  transition: fill 0.25s;
+}
+.crs.is-fav .crs-heart-h {
+  fill: #ffffff;
+}
+
+/* produit */
+.crs-main {
+  position: relative;
+  z-index: 1;
+  padding: 134px 50px 60px;
+}
+.crs-crumb {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 26px;
+  color: #4a4a4a;
+}
+.crs-crumb b {
+  color: var(--crs-black);
+  font-weight: 650;
+}
+.crs-grid {
+  display: grid;
+  grid-template-columns: 88px 520px minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: start;
+}
+.crs-info {
+  padding-left: 36px;
+}
+
+.crs-thumbs {
+  display: grid;
+  gap: 14px;
+}
+.crs-thumb {
+  display: block;
+  width: 88px;
+  height: 110px;
+  padding: 0;
+  border: 1px solid #e4e4e4;
+  background: var(--crs-paper);
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.crs-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.crs-thumb[aria-pressed="true"] {
+  border: 2px solid var(--crs-black);
+  box-shadow: 4px 3px 0 var(--crs-black);
+}
+.crs-thumb:hover {
+  transform: translate(-1px, -1px);
+}
+.crs :focus-visible {
+  outline: 3px solid var(--crs-shade);
+  outline-offset: 3px;
+}
+
+.crs-stage {
+  position: relative;
+  width: 520px;
+  height: 712px;
+  background: var(--crs-paper);
+}
+.crs-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.28s ease;
+}
+.crs-stage img.is-out {
+  opacity: 0;
+}
+.crs-sticker {
+  position: relative;
+  display: inline-block;
+  margin: 16px 0 4px -6px;
+  max-width: 100%;
+  padding: 12px 20px 14px;
+  background: var(--crs-black);
+  color: var(--crs-white);
+  transform: rotate(-2.5deg);
+  transform-origin: 0 50%;
+  box-shadow: 6px 5px 0 var(--crs-accent);
+  transition: box-shadow 0.3s;
+}
+.crs-sticker small {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+.crs-sticker p {
+  white-space: pre-line;
+  font-family: var(--crs-mono);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.crs-sticker.is-slap {
+  animation: crs-slap 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes crs-slap {
+  from {
+    transform: rotate(-6deg) scale(1.1);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-2.5deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.crs-kicker {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.crs-name {
+  margin-top: 16px;
+  font-family: var(--crs-display);
+  font-weight: 800;
+  font-variation-settings:
+    "opsz" 96,
+    "wdth" 75;
+  text-transform: uppercase;
+  font-size: 140px;
+  line-height: 0.82;
+  letter-spacing: -0.005em;
+  color: var(--crs-shade);
+  transition: color 0.3s;
+}
+.crs-name span {
+  display: block;
+}
+.crs-rem {
+  margin-top: 20px;
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 450;
+  font-variation-settings:
+    "opsz" 32,
+    "wdth" 100;
+}
+.crs-price {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 2px solid var(--crs-black);
+  font-family: var(--crs-display);
+  font-weight: 800;
+  font-variation-settings:
+    "opsz" 96,
+    "wdth" 75;
+  font-size: 52px;
+  line-height: 0.85;
+}
+.crs-pick {
+  margin-top: 24px;
+}
+.crs-pick-l {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.crs-pick-l b {
+  font-weight: 700;
+}
+.crs-chips {
+  display: flex;
+  gap: 12px;
+}
+.crs-chip {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background: var(--c);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.crs-chip:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 3px 0 var(--crs-black);
+}
+.crs-chip[aria-pressed="true"] {
+  border-color: var(--crs-black);
+  box-shadow:
+    inset 0 0 0 3px var(--crs-white),
+    5px 4px 0 var(--crs-black);
+  transform: translate(-2px, -2px);
+}
+.crs-chip[data-t="blue-noise"] {
+  --c: #1900fa;
+}
+.crs-chip[data-t="pink-echo"] {
+  --c: #ff0d8b;
+}
+.crs-chip[data-t="orange-siren"] {
+  --c: #ff4a00;
+}
+.crs-chip[data-t="red-alarm"] {
+  --c: #e8120f;
+}
+.crs-chip[data-t="black-static"] {
+  --c: #101010;
+}
+.crs-box {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1.5px solid var(--crs-black);
+  font-size: 13px;
+  font-weight: 650;
+}
+.crs-cta {
+  display: grid;
+  grid-template-columns: 1fr 60px;
+  gap: 12px;
+  margin-top: 22px;
+}
+.crs-add,
+.crs-fav {
+  height: 60px;
+  border: 2px solid var(--crs-black);
+}
+.crs-add {
+  display: grid;
+  place-items: center;
+  background: var(--crs-black);
+  color: var(--crs-white);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.crs-fav {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  background: var(--crs-white);
+  color: var(--crs-black);
+}
+.crs-fav svg {
+  display: block;
+}
+.crs-heart {
+  transition:
+    fill 0.25s,
+    stroke 0.25s;
+}
+.crs-fav[aria-pressed="true"] .crs-heart {
+  fill: var(--crs-shade);
+  stroke: var(--crs-shade);
+}
+.crs-fav.is-pop svg {
+  animation: crs-pop 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes crs-pop {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* le panier de la maquette est inerte : seul le cœur réagit au survol */
+.crs-fav:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 4px 0 var(--crs-accent);
+}
+.crs-desc {
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .crs-ink--pour.is-pouring {
+    animation-duration: 1ms;
+  }
+  .crs-fav.is-pop svg {
+    animation: none;
+  }
+  .crs-sticker.is-slap {
+    animation: none;
+  }
+  .crs-stage img,
+  .crs-head-in,
+  .crs-name {
+    transition: none;
+  }
+}
+
+/* sur la page du studio : la fenêtre prend l’ombre pleine de la marque, Black Static, vers le bas et la droite */
+.c-shop .crs-win {
+  border-radius: 0;
+  box-shadow: var(--c-sh-x) var(--c-sh-y) 0 #101010;
+  border: 2px solid #101010;
+}
+/* l’encre du bandeau, rendue une fois en image avec son relief : un filtre d’éclairage coûtait trop cher au défilement */
+.c-shop .crs-ink {
+  background: url("../img/criarde/boutique/criarde-encre-bandeau.webp") 0 0/1280px 342px no-repeat;
+}

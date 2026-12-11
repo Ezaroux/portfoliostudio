@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plan du site : toutes les pages publiques, sauf la 404 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ezaroux.github.io/portfoliostudio/</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/arte.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/honnete.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/walden-villa-beausoleil.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/criarde.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/clotis.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/clutch.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/desordre.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/kin-euphorics.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/projets/atelier.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/sources-et-credits.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/glossaire.html</loc></url>
+  <url><loc>https://ezaroux.github.io/portfoliostudio/mentions-legales.html</loc></url>
+</urlset>

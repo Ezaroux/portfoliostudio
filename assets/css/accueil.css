@@ -1,0 +1,177 @@
+/* ============================================================
+   Eza Studio · accueil
+   La ligne, seule ; trois bandes (une grande case carrée + deux petites
+   empilées, la grande alterne gauche, droite, gauche) ; l’appel au contact en bas.
+   Écran de référence 1440 px : marges 64, largeur utile 1312,
+   grande case 800 × 800, petites 480 × 384, gouttière 32.
+   Les cadres sont posés en code (24 px sur ordinateur, 16 px sur téléphone).
+   ============================================================ */
+
+/* l'accueil garde les couleurs de site.css ; seule sa marge est plus large, et seulement autour du contenu : l'en-tête et le pied de page restent alignés sur les autres pages */
+body.accueil { --marge: clamp(20px, 4.444vw, 64px); }
+.accueil main .wrap { padding-left: max(var(--marge), env(safe-area-inset-left, 0px)); padding-right: max(var(--marge), env(safe-area-inset-right, 0px)); }
+
+/* ---------- la ligne : « la voix baisse » ----------
+   Une seule phrase, une seule taille : c'est la voix qui baisse. « Dire tout haut » est au plus gras,
+   la graisse tombe ensuite mot après mot jusqu'à « tout bas. », au trait le plus fin et atténué
+   (--o : l'opacité prolonge le chuchotement sous la graisse minimale).
+   L'axe de largeur d'Archivo compense la graisse : un mot garde la même place quelle que soit
+   sa graisse, donc rien ne bouge quand la voix monte ou retombe (graisse 100 → largeur 83,4 %,
+   900 → 62 % ; table complète dans accueil.js).
+   Ordinateur : deux lignes justifiées sur la largeur utile. Téléphone (moins de 600 px) :
+   cinq lignes, coupées par les <br class="m">, alignées à gauche.
+   À l'arrivée, toute la phrase est d'abord fine et pâle. Puis chaque mot prend sa voix dans l'ordre de lecture :
+   « Dire tout haut » éclate en premier, au plus gras, la voix redescend le long de la phrase et « tout bas. »
+   reste un chuchotement (CSS ; le départ attend que la phrase soit visible à l'écran). Au survol, les mots proches du pointeur montent (accueil.js). */
+.ligne { container-type: inline-size; overflow: hidden; padding-block: clamp(36px, 4.2vw, 60px) clamp(52px, 6.1vw, 88px); }   /* overflow : pas de barre de défilement le temps que la police arrive */
+.ligne-txt { margin: 0; }
+/* ce que fait le studio, dit en une ligne sous la phrase */
+.pos-line { max-width: 52ch; margin: clamp(20px, 2.4vw, 32px) 0 0; font-family: var(--display); font-weight: 600; font-stretch: 88%; font-size: clamp(18px, 2.1vw, 32px); line-height: 1.15; text-wrap: balance; }
+.lv {
+  font-family: var(--display); font-weight: 400; font-stretch: 100%;
+  font-size: calc(100cqw / 8.555);        /* 8.555 = largeur de la plus longue ligne en em : elle remplit la largeur utile */
+  line-height: .86; letter-spacing: -.005em; word-spacing: -.07em;
+  white-space: normal; text-align: justify; text-align-last: justify;   /* normal : avec un espacement de texte agrandi, les mots passent à la ligne au lieu de sortir du cadre */
+}
+.lv .w { font-weight: var(--w); font-stretch: var(--s); margin-left: var(--gd, 0); margin-right: var(--dd, 0); }   /* --gd / --dd : approches du premier et du dernier mot de chaque ligne, l'encre se cale sur les marges */
+.lv br.m { display: none; }
+/* la voix de chaque mot : graisse (--w), largeur (--s), rang dans l'animation (--i), opacité (--o) et approches (--gd, --dd, --gm) */
+.w-01 { --w: 900; --s: 62.0%; --i: 0; --gd: -.039em; --gm: -.041em; }
+.w-02 { --w: 900; --s: 62.0%; --i: 1; }
+.w-03 { --w: 900; --s: 62.0%; --i: 2; }
+.w-04 { --w: 700; --s: 69.7%; --i: 3; --gm: -.027em; }
+.w-05 { --w: 540; --s: 74.0%; --i: 4; }
+.w-06 { --w: 420; --s: 76.9%; --i: 5; --dd: -.026em; }
+.w-07 { --w: 320; --s: 79.3%; --i: 6; --gd: -.033em; --gm: -.041em; }
+.w-08 { --w: 230; --s: 81.3%; --i: 7; --gm: -.054em; }
+.w-09 { --w: 100; --s: 83.4%; --i: 8; --o: .62; --gm: -.014em; }
+.w-10 { --w: 100; --s: 83.4%; --i: 9; --o: .62; --dd: -.026em; }
+@keyframes lv-voix {
+  0%   { font-weight: 100; font-stretch: 83.4%; opacity: .42; }
+  100% { font-weight: var(--w); font-stretch: var(--s); opacity: var(--o, 1); }
+}
+.lv .w { opacity: var(--o, 1); animation: lv-voix .95s cubic-bezier(.5, 0, .15, 1) both; animation-delay: calc(.45s + var(--i) * 115ms); }   /* dans l’ordre de lecture, de « Dire » (i 0) à « bas. » (i 9) */
+.js .lv:not(.go) .w { animation-play-state: paused; }   /* la voix attend que la phrase soit à l'écran (accueil.js ajoute .go) */
+.lv.vivant .w { animation: none; }
+@media (prefers-reduced-motion: reduce) { .lv .w { animation: none; } }
+@media (max-width: 599.98px) {
+  .lv { font-size: calc(100cqw / 4.75); word-spacing: -.06em; text-align: left; text-align-last: left; }
+  .lv br.m { display: inline; }
+  .lv .w { margin-left: var(--gm, 0); margin-right: 0; }   /* --gm : approche du premier mot de chaque ligne sur téléphone */
+}
+
+/* ---------- les bandes ---------- */
+.bands { container-type: inline-size; display: flex; flex-direction: column; }
+.band { list-style: none; margin: 0; padding: 0; }
+.vg { --fw: 24px; --pad: 28px; min-width: 0; }
+.vg--petite { --pad: 20px; }
+/* couleur de chaque vignette : aplat de la marque (--c) et texte posé dessus (--on) */
+.vg--arte { --c: #E72500; --on: #FFFFFF; }
+.vg--honnete { --c: #FFE600; --on: #0E0E0D; }
+.vg--walden { --c: #33BB00; --on: #0E0E0D; }
+.vg--criarde { --c: #FF0D8B; --on: #0E0E0D; }
+.vg--clotis { --c: #F4EFE4; --on: #0E0E0D; }
+.vg--clutch { --c: #7912FD; --on: #FFFFFF; }
+.vg--desordre { --c: #FBD000; --on: #0E0E0D; }
+.vg--kin { --c: #F47964; --on: #0E0E0D; }
+.vg--atelier { --c: #5A75FF; --on: #0E0E0D; }
+.vg a {
+  position: relative; display: block; height: 100%; box-sizing: border-box;
+  padding: var(--fw); background: var(--c); color: var(--on);
+  text-decoration: none; overflow: hidden;
+}
+.vg a:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+/* la vignette est une figure : légende (nom, rôles, phrase) puis image ; la légende vient d'abord dans le code pour être lue avant la description de l'image */
+.vg-fig { height: 100%; margin: 0; }
+.vg-img { display: block; width: 100%; height: 100%; background: #1B1B1A; overflow: hidden; }
+.vg-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* le dégradé monte du bas, couvre aussi le cadre, jusqu'à la moitié de l'image */
+.vg-over {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 50%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 calc(var(--fw) + var(--pad)) calc(var(--fw) + var(--pad));
+  background: linear-gradient(to top,
+    var(--c) 0%, var(--c) 36%,
+    color-mix(in srgb, var(--c) 85%, transparent) 54%,
+    color-mix(in srgb, var(--c) 35%, transparent) 78%,
+    color-mix(in srgb, var(--c) 0%, transparent) 100%);
+  margin: 0; font-size: inherit; line-height: inherit; color: inherit;
+}
+.vg--petite .vg-over {
+  background: linear-gradient(to top,
+    var(--c) 0%, var(--c) 56%,
+    color-mix(in srgb, var(--c) 85%, transparent) 72%,
+    color-mix(in srgb, var(--c) 35%, transparent) 88%,
+    color-mix(in srgb, var(--c) 0%, transparent) 100%);
+}
+.vg-name { margin: 0; font-family: var(--display); font-weight: 700; font-stretch: 62%; line-height: 1; letter-spacing: 0; }
+.vg-prest { display: block; font-family: var(--text); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.vg-line { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; }
+.vg-over p { margin: 0; }
+/* nature du projet, au-dessus du nom : commande, marque inventée ou travail personnel */
+.vg-over .vg-statut { margin-bottom: 8px; font-family: var(--text); font-size: 13px; line-height: 18px; font-weight: 500; }
+
+/* ---------- ordinateur : grille des bandes ---------- */
+@media (min-width: 900px) {
+  .band {
+    display: grid;
+    grid-template-columns: 60.976cqw 36.585cqw;          /* 800 / 1312 et 480 / 1312 */
+    grid-template-rows: 29.268cqw 29.268cqw;             /* 384 / 1312 */
+    gap: 2.439cqw;                                       /* 32 / 1312 */
+  }
+  /* entre deux bandes, la même gouttière qu'à l'intérieur d'une bande (32 px à 1440) */
+  .band + .band { margin-top: 2.439cqw; }
+  .band--droite { grid-template-columns: 36.585cqw 60.976cqw; }
+  .vg--grande { grid-row: 1 / span 2; grid-column: 1; }
+  .vg--petite { grid-column: 2; }
+  .band--droite .vg--grande { grid-column: 2; }
+  .band--droite .vg--petite { grid-column: 1; }
+  .vg--haut { grid-row: 1; }
+  .vg--bas { grid-row: 2; }
+
+  .vg--grande .vg-name { font-size: clamp(30px, 3.049cqw, 40px); }
+  .vg--grande .vg-prest { margin-top: 10px; font-size: 13px; line-height: 18px; }
+  .vg--grande .vg-line { margin-top: 12px; font-size: clamp(20px, 1.829cqw, 24px); line-height: 1.25; }
+  .vg--petite .vg-name { font-size: clamp(24px, 2.287cqw, 30px); }
+  .vg--petite .vg-prest { margin-top: 8px; font-size: 12px; line-height: 16px; }
+  .vg--petite .vg-line { margin-top: 10px; font-size: clamp(17px, 1.524cqw, 20px); line-height: 1.25; }
+}
+/* ordinateur avec souris : nature, nom et prestations restent visibles ; l'accroche arrive au survol ou au focus clavier */
+@media (min-width: 900px) and (hover: hover) {
+  .vg-line { opacity: 0; transition: opacity .28s ease; }
+  .vg a:hover .vg-line, .vg a:focus-visible .vg-line { opacity: 1; }
+}
+
+/* ---------- téléphone et tablette : une colonne ---------- */
+@media (max-width: 899.98px) {
+  .bands, .band { display: flex; flex-direction: column; gap: 20px; }   /* même écart partout, égal à la marge latérale */
+  .vg { --fw: 16px; --pad: 16px; }
+  /* la légende passe sous l'image, sur l'aplat de la marque, sans dégradé : lisible sans survol ni défilement */
+  .vg-fig { display: flex; flex-direction: column; }
+  .vg-img { order: 1; height: auto; }
+  .vg-over { order: 2; position: static; height: auto; padding: 16px 0 0; background: none; }
+  .vg--petite .vg-over { background: none; }
+  .vg--grande .vg-img { aspect-ratio: 1 / 1; }
+  .vg--petite .vg-img { aspect-ratio: 5 / 4; }          /* 350 × 280 */
+  .vg-name { font-size: 28px; }
+  .vg-prest { margin-top: 6px; font-size: 11px; line-height: 15px; }
+  .vg-line { margin-top: 6px; font-size: 18px; line-height: 1.3; }
+}
+@media (max-width: 899.98px) and (min-width: 600px) {
+  .bands { max-width: 560px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-line { transition: none; }
+}
+
+/* ---------- l’appel au contact, après la dernière bande ---------- */
+.appel { margin: clamp(56px, 6vw, 96px) 0 0; font-family: var(--display); font-weight: 600; font-stretch: 88%; font-size: clamp(26px, 3.2vw, 48px); line-height: 1.1; text-wrap: balance; }
+.appel a { color: var(--accent); text-underline-offset: .12em; }
+.appel a:hover { color: var(--paper); }
+
+/* espace avant le pied de page */
+.accueil #projets { padding-bottom: clamp(72px, 9vw, 128px); }
+
+

@@ -1,0 +1,128 @@
+/* ============================================================
+   Atelier · douze salles
+   Chaque série a sa salle : le mur prend une couleur tirée des œuvres
+   (--wall, texte --on), la page change de couleur d'une salle à l'autre.
+   La salle s'ouvre bord à bord sur un bandeau, puis l'accrochage, sans texte :
+   œuvres entières, serrées, à des tailles qui varient d'une rangée à l'autre.
+   --c reste l'accent vif de la série (logo, visionneuse, survol).
+   ============================================================ */
+.atelier { --gp: 14px; --col: 1240px; --accent: #EEEDE9; }
+
+/* ---------- couleurs des salles : accent vif (--c), mur (--wall), texte sur le mur (--on) ;
+   le lien de la salle dans le sommaire reçoit les mêmes variables pour sa pastille ---------- */
+#peintures, .toc [href="#peintures"] { --c: #4F6BFF; --wall: #0B1342; --on: #EEEDE9; }
+#carnets, .toc [href="#carnets"] { --c: #E8E2D4; --wall: #ECE7DB; --on: #141414; }
+#saturation, .toc [href="#saturation"] { --c: #FF2E93; --wall: #050505; --on: #F2F2F2; }
+#noir-et-blanc, .toc [href="#noir-et-blanc"] { --c: #FFFFFF; --wall: #8E8D89; --on: #0A0A0A; }
+#urbanite, .toc [href="#urbanite"] { --c: #F2A93B; --wall: #C98A2B; --on: #141008; }
+#blue-neon, .toc [href="#blue-neon"] { --c: #22E5F2; --wall: #021A1E; --on: #E6FCFF; }
+#electricity, .toc [href="#electricity"] { --c: #9585FF; --wall: #1D1470; --on: #F1EEFF; }
+#yellow, .toc [href="#yellow"] { --c: #F2C200; --wall: #F2C200; --on: #0A0A0A; }
+#primaires, .toc [href="#primaires"] { --c: #E8221A; --wall: #1638D8; --on: #F4F6FF; }
+#vert, .toc [href="#vert"] { --c: #A6FF2E; --wall: #A6FF2E; --on: #0A0A0A; }
+#chair, .toc [href="#chair"] { --c: #E39A74; --wall: #EDD5C8; --on: #140A06; }
+#creepy, .toc [href="#creepy"] { --c: #F0242A; --wall: #6A0509; --on: #F7EAEA; }
+.toc a::before { order: -2; }
+.toc a::after { content: ""; order: -1; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); align-self: center; }
+
+/* ---------- en-tête de page ---------- */
+.a-hero { padding-block: clamp(32px, 5vw, 72px) clamp(28px, 3.5vw, 48px); }
+.a-lead { margin: 14px 0 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--mute); }
+/* saut au projet suivant, sans traverser les 228 œuvres */
+.a-saut { margin: 18px 0 0; font-size: 14px; }
+.a-saut a { text-underline-offset: 3px; }
+
+/* ---------- une salle ---------- */
+.room {
+  position: relative; background: var(--wall); color: var(--on);
+  padding-bottom: clamp(56px, 7vw, 120px);
+  scroll-margin-top: var(--th, 74px);
+}
+/* le bandeau : bord net en haut (la porte de la salle), le bas se fond dans le mur.
+   --fondu : où le fondu commence ; plus bas quand le bandeau garde un regard ou un détail en bas */
+.room-open { margin: 0; }
+.room-open img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; object-fit: cover;
+  background: color-mix(in srgb, var(--on) 10%, var(--wall));
+  -webkit-mask-image: linear-gradient(#000 var(--fondu), rgb(0 0 0 / 0.94) calc(var(--fondu) + (100% - var(--fondu)) * 0.17), rgb(0 0 0 / 0.8) calc(var(--fondu) + (100% - var(--fondu)) * 0.33), rgb(0 0 0 / 0.58) calc(var(--fondu) + (100% - var(--fondu)) * 0.5), rgb(0 0 0 / 0.34) calc(var(--fondu) + (100% - var(--fondu)) * 0.67), rgb(0 0 0 / 0.14) calc(var(--fondu) + (100% - var(--fondu)) * 0.83), rgb(0 0 0 / 0.03) calc(var(--fondu) + (100% - var(--fondu)) * 0.94), transparent);
+  mask-image: linear-gradient(#000 var(--fondu), rgb(0 0 0 / 0.94) calc(var(--fondu) + (100% - var(--fondu)) * 0.17), rgb(0 0 0 / 0.8) calc(var(--fondu) + (100% - var(--fondu)) * 0.33), rgb(0 0 0 / 0.58) calc(var(--fondu) + (100% - var(--fondu)) * 0.5), rgb(0 0 0 / 0.34) calc(var(--fondu) + (100% - var(--fondu)) * 0.67), rgb(0 0 0 / 0.14) calc(var(--fondu) + (100% - var(--fondu)) * 0.83), rgb(0 0 0 / 0.03) calc(var(--fondu) + (100% - var(--fondu)) * 0.94), transparent);
+}
+.room { --fondu: 60%; }
+#chair, #creepy, #primaires, #vert { --fondu: 80%; }
+.ch-in { max-width: calc(var(--col) + var(--side-l) + var(--side-r)); margin-inline: auto; padding: clamp(28px, 3.4vw, 48px) var(--side-r) 0 var(--side-l); }
+/* murs clairs : les œuvres sont accrochées, une ombre courte les décolle du mur */
+#carnets, #urbanite, #yellow, #vert, #chair { --hang: 0 1px 2px rgb(0 0 0 / .22), 0 18px 34px -18px rgb(0 0 0 / .55); }
+
+/* ---------- l'accrochage : œuvres entières, serrées ---------- */
+.lay { display: flex; flex-direction: column; gap: var(--gp); }
+.lay-m { display: none; }
+.row { display: flex; gap: var(--gp); align-items: flex-start; }
+/* chaque œuvre garde dans son attribut style deux données qui lui sont propres : --r, son ratio
+   largeur / hauteur (la rangée le prend pour flex-grow, d'où des hauteurs égales), et --g, la couleur
+   tirée de l'œuvre pour son halo ; les grandes œuvres (.w--big) y portent aussi leur flex calculé */
+.row > .w { flex: var(--r) 1 0; }
+.mb { display: flex; gap: var(--gp); align-items: flex-start; }
+.mb--r { flex-direction: row-reverse; }
+.mb .stack { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gp); }
+.w { margin: 0; position: relative; min-width: 0; }
+.w .a-open { display: block; cursor: zoom-in; box-shadow: var(--hang, none); transition: transform .4s cubic-bezier(.2, .7, .1, 1), box-shadow .4s ease; }
+.w img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); background: color-mix(in srgb, var(--on) 8%, var(--wall)); }
+/* survol : seule l'œuvre survolée s'avance ; le reste ne bouge pas */
+@media (hover: hover) {
+  .w .a-open:hover { position: relative; z-index: 2; transform: scale(1.025); box-shadow: 0 0 0 1px color-mix(in srgb, var(--g) 70%, transparent), 0 26px 60px -20px color-mix(in srgb, var(--g) 80%, #000); }
+}
+.a-open:focus-visible { outline: 2px solid var(--on); outline-offset: 3px; }
+
+/* ---------- tablette et téléphone ---------- */
+@media (max-width: 760px) {
+  .atelier { --gp: 8px; }
+  .lay-d { display: none; }
+  .lay-m { display: flex; }
+  .room-open img { aspect-ratio: 8 / 3; }
+  .ch-in { padding-top: 20px; }
+}
+
+/* ---------- visionneuse ---------- */
+.lb {
+  --c: var(--accent); --g: var(--accent);
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: radial-gradient(60% 60% at 50% 45%, color-mix(in srgb, var(--g) 18%, #070708), #070708 75%);
+  color: var(--paper); overflow: hidden;
+}
+.lb::backdrop { background: #070708; }
+.lb[open] { display: grid; place-items: center; }
+.lb-fig { margin: 0; display: grid; justify-items: center; gap: 14px; max-width: calc(100vw - 160px); }
+.lb-img {
+  max-width: calc(100vw - 160px); max-height: calc(100dvh - 190px); width: auto; height: auto; object-fit: contain;
+  box-shadow: 0 30px 120px -30px color-mix(in srgb, var(--g) 70%, transparent);
+}
+.lb-cap { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 14px; max-width: 70ch; font-size: 13px; color: var(--mute); text-align: center; }
+.lb-count { font-size: 12px; font-variant-numeric: tabular-nums; }
+.lb-desc { flex-basis: 100%; line-height: 1.4; color: var(--paper); text-wrap: pretty; }
+.lb-btn, .lb-close {
+  position: fixed; appearance: none; border: 1px solid var(--rule); background: color-mix(in srgb, #070708 60%, transparent);
+  color: var(--paper); font: inherit; cursor: pointer; transition: border-color .2s ease, color .2s ease;
+}
+.lb-btn { top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 50%; font-size: 20px; }
+.lb-prev { left: 24px; } .lb-next { right: 24px; }
+.lb-close { top: 20px; right: 24px; padding: 8px 14px; border-radius: 999px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.lb-btn:hover, .lb-close:hover, .lb-btn:focus-visible, .lb-close:focus-visible { border-color: var(--c); color: var(--c); }
+@media (max-width: 640px) {
+  .lb-fig, .lb-img { max-width: 100vw; }
+  .lb-img { max-height: calc(100dvh - 250px); }
+  .lb-btn { top: auto; bottom: 22px; translate: none; width: 46px; height: 46px; }
+  .lb-prev { left: 20px; } .lb-next { right: 20px; }
+  .lb-cap { padding-inline: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lb-img.is-in { animation: lb-in .45s cubic-bezier(.2, .7, .1, 1) both; }
+  @keyframes lb-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .w .a-open { transition: none; } .w .a-open:hover { transform: none; } }
+html:has(.lb[open]) { overflow: hidden; }
+
+/* ---------- légende du bandeau : le nom de la série ---------- */
+.room-cap { padding: 10px var(--side-l, 20px) 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--on); }
+
+/* projet suivant : la couleur d'ARTE au survol */
+.atelier .next a { --row-accent: #E72500; }

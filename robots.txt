@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Lu seulement à la racine d’un domaine : sous /portfoliostudio/, ce fichier est indicatif
+Sitemap: https://ezaroux.github.io/portfoliostudio/sitemap.xml
