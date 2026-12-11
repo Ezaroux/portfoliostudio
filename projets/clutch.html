@@ -146,6 +146,31 @@
         </div>
       </header>
 
+      <!-- Story animée -->
+      <section class="c-motion wrap" aria-label="Story animée">
+        <figure>
+          <div class="c-motion-v">
+              <video
+                controls
+                poster="../assets/img/clutch/clutch-carton-affiche.webp"
+                muted
+                loop
+                playsinline
+                preload="none"
+                width="1080"
+                height="1920"
+                data-auto
+                aria-label="Story animée de 9 secondes, avec son : « Le sac poubelle qui tient plus longtemps que ton ex. », mot à mot, puis « — et c’est pas compliqué. » et le logo CLUTCH">
+                <source src="../assets/video/clutch/clutch-carton-ex.webm" type="video/webm">
+                <source src="../assets/video/clutch/clutch-carton-ex.mp4" type="video/mp4">
+              </video>
+              <button class="btn-pause" type="button"><span class="btn-pause-etat">Pause</span><span class="sr-only"> : story</span></button>
+              <button class="c-son" type="button" aria-pressed="false">Son<span class="sr-only"> : story</span></button>
+          </div>
+          <figcaption class="c-cartel">Story animée 9:16 · 9 s</figcaption>
+        </figure>
+      </section>
+
       <!-- Carrousel « L’ex » -->
       <section class="c-ex wrap" id="lex" aria-labelledby="t-lex">
         <h2 class="sr-only" id="t-lex">Carrousel Instagram « L’ex », huit slides</h2>
@@ -246,19 +271,6 @@
         <p class="c-cartel">Carrousel Instagram « L’ex » · 8 slides 4:5, dont une vidéo · de « Il est parti. » à « Le sac poubelle qui tient plus longtemps que ton ex. »</p>
       </section>
 
-      <!-- Sommaire du projet -->
-      <nav class="toc wrap" aria-label="Sommaire du projet">
-        <ol>
-          <li><a href="#constat">Le constat</a></li>
-          <li><a href="#fil">Dans le fil</a></li>
-          <li><a href="#casting">Le casting</a></li>
-          <li><a href="#une">La une</a></li>
-          <li><a href="#charte">La charte</a></li>
-          <li><a href="#rayon">Au rayon</a></li>
-          <li><a href="#rue">Dans la rue</a></li>
-          <li><a href="#manifeste">Le manifeste</a></li>
-        </ol>
-      </nav>
 
       <!-- 1 · Le constat -->
       <section class="c-sec c-constat" id="constat" aria-labelledby="t-constat">
@@ -362,28 +374,10 @@
                 loading="lazy"
                 decoding="async">
             </li>
-            <li class="c-story">
-              <video
-                controls
-                poster="../assets/img/clutch/clutch-carton-affiche.webp"
-                muted
-                loop
-                playsinline
-                preload="none"
-                width="1080"
-                height="1920"
-                data-auto
-                aria-label="Story animée de 9 secondes, avec son : « Le sac poubelle qui tient plus longtemps que ton ex. », mot à mot, puis « — et c’est pas compliqué. » et le logo CLUTCH">
-                <source src="../assets/video/clutch/clutch-carton-ex.webm" type="video/webm">
-                <source src="../assets/video/clutch/clutch-carton-ex.mp4" type="video/mp4">
-              </video>
-              <button class="btn-pause" type="button"><span class="btn-pause-etat">Pause</span><span class="sr-only"> : story</span></button>
-              <button class="c-son" type="button" aria-pressed="false">Son<span class="sr-only"> : story</span></button>
-            </li>
           </ol>
           <div class="wrap c-fil-pied">
-            <p class="c-cartel"><span>Carrousel « Dix minutes » · 5 slides</span><span>Story animée 9:16 · 9 s</span></p>
-            <p class="hint c-hint">6 images · faire défiler</p>
+            <p class="c-cartel"><span>Carrousel « Dix minutes » · 5 slides</span></p>
+            <p class="hint c-hint">5 images · faire défiler</p>
             <div class="c-nav">
               <button class="c-arrow" type="button" data-dir="-1" aria-label="Image précédente" disabled>←</button>
               <button class="c-arrow" type="button" data-dir="1" aria-label="Image suivante">→</button>
@@ -432,28 +426,9 @@
                   decoding="async">
                 <figcaption><b>L’escalier</b>Granito, rampe en bois, barreaux noirs.</figcaption>
               </figure>
-              <figure class="c-objets">
-                <div>
-                  <img
-                    src="../assets/img/clutch/clutch-objets-a-plat-01.webp"
-                    alt="Les objets du récit à plat sur la couette rose : sweat gris, baskets blanches, bande photomaton, mug photo, roses séchées effeuillées"
-                    width="1000"
-                    height="1792"
-                    loading="lazy"
-                    decoding="async">
-                  <img
-                    src="../assets/img/clutch/clutch-objets-a-plat-02.webp"
-                    alt="Les mêmes objets sous un autre angle : sweat au cordon jaune, débardeur blanc, mug, baskets, bande photomaton tenue par une main aux ongles bleu nuit"
-                    width="1000"
-                    height="1792"
-                    loading="lazy"
-                    decoding="async">
-                </div>
-                <figcaption><b>Les pièces à conviction</b>Bande photomaton, mug photo, baskets blanches, roses séchées.</figcaption>
-              </figure>
             </div>
           </div>
-          <p class="hint c-hint">5 images · faire défiler</p>
+          <p class="hint c-hint">3 images · faire défiler</p>
         </div>
       </section>
 
@@ -505,7 +480,7 @@ minuscule.</textarea>
         <div class="wrap">
           <div class="c-rayon-head">
             <p class="c-step">Au rayon</p>
-            <h2 class="c-title" id="t-rayon">Un emballage qu’on peut laisser sur le plan de travail.</h2>
+            <h2 class="c-title" id="t-rayon">L’étui du rouleau.</h2>
             <p class="c-txt">Étui de vingt sacs de 30 litres, à rabats inversés. Le patron à plat est prêt pour l’imprimeur.</p>
           </div>
           <div class="c-rayon-grid">
@@ -602,7 +577,7 @@ minuscule.</textarea>
       <p class="wrap c-fin-contact"><a href="mailto:ezara.ouasli@gmail.com?subject=Projet%20Clutch&amp;body=Bonjour%2C%0D%0A%0D%0A">Écrire au studio</a></p>
       <!-- Projet suivant -->
       <nav class="wrap next next--double" aria-label="Projets précédent et suivant">
-        <a class="next-prev" href="../projets/clotis.html"><span class="lbl">Projet précédent</span><span class="next-name">Clotis</span><span class="next-verb">verrouiller</span></a>
+        <a class="next-prev" href="../projets/clotis.html"><span class="lbl">Projet précédent</span><span class="next-name">Clotis</span></a>
         <p class="next-pos"><span aria-hidden="true">6 / 9</span><span class="sr-only">Projet 6 sur 9</span></p>
         <a class="next-suiv" href="../projets/desordre.html"><span class="lbl">Projet suivant</span><span class="next-name">Désordre</span></a>
       </nav>
