@@ -127,6 +127,11 @@ q { quotes: "«\202F" "\202F»" "“" "”"; }
 .prose { max-width: 40em; font-size: 18px; }
 .prose p { margin: 0 0 1em; }
 .prose h2 { font-family: var(--text); font-stretch: 100%; text-transform: none; font-size: 18px; font-weight: 700; margin: 32px 0 8px; }
+/* Bibliographie de Sources et crédits : entrées APA 7 en retrait suspendu ;
+   les span.Z3988 (COinS) sont vides et ne servent qu'au Zotero Connector. */
+.csl-bib-body { display: grid; gap: 1rem; }
+.csl-entry { padding-left: 2rem; text-indent: -2rem; overflow-wrap: anywhere; }
+.Z3988 { display: none; }
 
 figure { margin: 0; min-width: 0; }
 figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); line-height: 1.4; }
