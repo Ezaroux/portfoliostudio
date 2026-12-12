@@ -132,6 +132,8 @@ q { quotes: "«\202F" "\202F»" "“" "”"; }
 .csl-bib-body { display: grid; gap: 1rem; }
 .csl-entry { padding-left: 2rem; text-indent: -2rem; overflow-wrap: anywhere; }
 .Z3988 { display: none; }
+.ref-note { font-size: .85em; opacity: .75; }
+.prose sup { line-height: 0; }
 
 figure { margin: 0; min-width: 0; }
 figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); line-height: 1.4; }
